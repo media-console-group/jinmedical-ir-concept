@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
+<title>Jin Medical International Ltd. (Nasdaq: ZJYL) | Investor Relations Concept</title>
+<meta name="description" content="An independent design concept for the Jin Medical (Nasdaq: ZJYL) investor relations page. Not affiliated with Jin Medical International Ltd.; the official IR site is http://ir.zhjmedical.com/.">
+<link rel="icon" href="img/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Overpass+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+/* mc:tokens */
+:root{
+  /* palette.mjs --brand "#fa9507,deep=#233a4c" --strategy restrained  (restrained)
+     accent   #fa9507 oklch(0.759 0.171 63.8)
+     deep     #233a4c oklch(0.338 0.043 243.1)
+     measured: white on --accent-ink 7.33:1, --accent-ink on --paper 7.13:1, --text-mid on --tint 5.63:1 */
+  --H: 63.8; --Hn: 243.1;
+  --accent:        oklch(0.759 0.171 63.8); /* bright: fills on light stock; text only on dark where --check proves >= 4.5; real */
+  --accent-lo:     oklch(0.759 0.171 63.8 / 0.14);
+  --accent-lt:     oklch(0.86 0.098 63.8); /* bright accent ON dark surfaces */
+  --accent-ink:    oklch(0.46 0.104 63.8); /* TEXT, links, primary-button background */
+  --accent-ink-d:  oklch(0.40 0.090 63.8); /* hover */
+  --ink:           oklch(0.26 0.016 243.1); /* headings */
+  --deep:          oklch(0.215 0.030 243.1); /* permanently dark band */
+  --paper:         oklch(0.99 0.004 243.1);
+  --card:          oklch(0.996 0.002 243.1);
+  --tint:          oklch(0.965 0.010 63.8); /* .sec-tint band, concept note, card interiors */
+  --tint-2:        oklch(0.91 0.018 63.8); /* borders, ghost outlines, the darker of two light bands */
+  --text:          oklch(0.31 0.016 243.1);
+  --text-mid:      oklch(0.49 0.016 243.1);
+  --line:          oklch(0.30 0.010 243.1 / 0.13);
+  --line-d:        oklch(0.98 0.012 63.8 / 0.14);
+  /* surface-slot defaults (foundation surface block); retune in surface.css */
+  --sheet-edge:    oklch(0.40 0.090 63.8 / 0.26);
+  --blind:         oklch(1.00 0.000 0 / 0.5);
+  --blind-k:       oklch(1.00 0.000 0 / 0.85);
+  --sheet-neg:     oklch(0.98 0.012 63.8 / 0.05);
+  --serif:         'Lexend', system-ui, sans-serif;
+  --sans:          'Hanken Grotesk', system-ui, sans-serif;
+  --mono:          'Overpass Mono', ui-monospace, monospace;
+  --wrap: 1140px; --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* mc:substrate 9576b9be1505 */
+/* mediaconsole substrate: inlined by scripts/scaffold.mjs, identical on every page. Never edit or retype it;
+   override in page/layer.css or page/surface.css (both load after it). Band: all. Hue-parametric: colours are
+   tokens or oklch(... var(--Hn)). Integrity: opaque nav, content visible without JS, print and forced-colors safe. */
+:where(:root){--wrap:1140px;--ease:cubic-bezier(0.22, 1, 0.36, 1)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;scroll-padding-top:88px}
+body{font-family:var(--sans);color:var(--text);background:var(--paper);font-size:16px;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none} img,svg{display:block;max-width:100%} button{font:inherit;cursor:pointer}
+::selection{background:var(--accent-lt);color:var(--deep)}
+:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px;border-radius:2px}
+.sec-dark :focus-visible,.snapshot :focus-visible,footer :focus-visible{outline-color:var(--accent-lt)}
+.wrap{width:min(var(--wrap),100% - 44px);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:200;background:var(--deep);color:#fff;padding:10px 16px;border-radius:6px;font-size:.85rem;transition:top .2s var(--ease)}
+.skip-link:focus{top:12px}
+.concept-note{background:var(--tint);color:var(--accent-ink-d);font-size:.78rem;text-align:center;padding:8px 16px;position:relative;z-index:101}
+.concept-note a{color:inherit;font-weight:600;text-decoration:underline}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.01em;color:var(--ink)}
+h1{font-size:clamp(2.35rem,5.3vw,4rem)} h2{font-size:clamp(1.7rem,3.4vw,2.5rem)} h3{font-size:clamp(1.15rem,2vw,1.4rem)}
+p{max-width:68ch}
+.eyebrow{font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-ink);display:inline-flex;align-items:center;gap:9px;margin-bottom:16px}
+.eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.lead{font-size:clamp(1.08rem,1.7vw,1.3rem);line-height:1.55;color:var(--text-mid)}
+/* four house buttons: primary + ghost on light stock, primary-light + ghost-light on dark stock.
+   Text on dark uses --accent-lt, never --accent (D16: --accent may be a mid-L real brand colour; it is a fill). */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:11px 22px;border-radius:8px;font-family:var(--sans);font-size:.82rem;font-weight:600;letter-spacing:.02em;border:1.5px solid transparent;background:transparent;transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease)}
+.btn:hover{transform:translateY(-1px)} .btn .arw{font-family:var(--mono);transition:transform .2s var(--ease)} .btn:hover .arw{transform:translateX(3px)}
+.btn-primary{background:var(--accent-ink);color:#fff} .btn-primary:hover{background:var(--accent-ink-d)}
+.btn-ghost{border-color:var(--tint-2);color:var(--accent-ink)} .btn-ghost:hover{background:var(--tint);border-color:var(--accent-ink)}
+.btn-primary-light{background:var(--accent-lt);color:var(--deep)} .btn-primary-light:hover{background:var(--tint)}
+.btn-ghost-light{border-color:oklch(0.98 0.01 var(--Hn)/.4);color:#fff} .btn-ghost-light:hover{background:oklch(0.98 0.01 var(--Hn)/.1)}
+/* nav: opaque by rule (no translucency, no blur); markup is emitted by scaffold.mjs from page.json */
+.site-nav{position:sticky;top:0;z-index:100;background:var(--paper);border-bottom:1px solid var(--line);transition:box-shadow .3s var(--ease)}
+.site-nav.scrolled{box-shadow:0 6px 24px oklch(0.3 0.02 var(--Hn)/.07)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.nav-brand{display:flex;align-items:center;gap:12px;min-height:44px;min-width:0}
+.nav-logo{display:flex;align-items:center;flex:none}
+.nav-logo img{height:26px;width:auto}
+.nav-name{font-family:var(--serif);font-size:1.2rem;line-height:1.1;color:var(--ink)}
+.nav-tick{font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;color:var(--text-mid);border:1px solid var(--line);border-radius:5px;padding:4px 8px}
+.nav-links{display:flex;align-items:center;gap:24px;list-style:none}
+.nav-links a:not(.btn){font-size:.86rem;font-weight:500;color:var(--text-mid);transition:color .2s var(--ease)}
+.nav-links a:not(.btn):hover{color:var(--accent-ink)}
+.nav-links a.active{color:var(--ink);text-decoration:underline;text-underline-offset:7px;text-decoration-color:var(--accent);text-decoration-thickness:2px}
+.nav-burger{display:none;flex-direction:column;gap:5px;width:44px;height:44px;align-items:center;justify-content:center;background:none;border:none}
+.nav-burger span{width:22px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s var(--ease),opacity .2s}
+.nav-burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+/* bands: FLAT FILLS, the floor only; page/surface.css must override them (verify FAILs flat pages) */
+main{display:block;overflow-x:clip}   /* a translated reveal or wide motif can never widen the page */
+main>section{padding:clamp(56px,8vw,104px) 0}
+.sec-white{background:var(--paper)} .sec-tint{background:var(--tint)}
+.sec-dark{background:var(--deep);color:oklch(0.9 0.008 var(--Hn))}
+.sec-dark h1,.sec-dark h2,.sec-dark h3{color:#fff} .sec-dark .eyebrow{color:var(--accent-lt)} .sec-dark .eyebrow::before{background:var(--accent)}
+.sec-dark .lead{color:oklch(0.86 0.01 var(--Hn))}
+.sec-head{max-width:660px;margin-bottom:clamp(36px,5vw,56px)} .sec-head p{margin-top:14px}
+/* data sits on its own plate: table.fin cells are transparent, never paint a band behind figures */
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table.fin{width:100%;border-collapse:collapse;min-width:540px;font-size:.92rem}
+table.fin caption{text-align:left;font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--text-mid);padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card)}
+table.fin th,table.fin td{text-align:left;padding:14px 20px;border-bottom:1px solid var(--line)}
+table.fin tbody tr:last-child td{border-bottom:none}
+table.fin td.num{font-family:var(--mono);text-align:right;color:var(--ink);font-weight:500}
+table.fin thead th{font-weight:700;color:var(--ink);background:var(--card)}
+footer{background:var(--deep);color:oklch(0.76 0.008 var(--Hn));padding:56px 0 28px}
+.fls{padding:32px 0 0;font-size:.78rem;line-height:1.7;color:oklch(0.68 0.008 var(--Hn));max-width:98ch} .fls b{color:oklch(0.85 0.01 var(--Hn))}
+.fls a{color:inherit;text-decoration:underline} .fls+.fls{padding-top:14px}
+.market-note{padding-top:18px;margin-top:18px;border-top:1px solid var(--line-d);font-size:.72rem;line-height:1.7;color:oklch(0.68 0.008 var(--Hn))}
+/* reveal: hidden only once motion.js has set html.js, so no-JS and JS failure show everything.
+   Direction variants set --reveal-from (components/motion-extra.css); stagger with style="--d:.08s". */
+.reveal{transition:opacity .65s var(--ease),transform .65s var(--ease);transition-delay:var(--d,0s)}
+.js .reveal:not(.in){opacity:0;transform:var(--reveal-from,translateY(20px))}
+/* motif pause: motion.js toggles .paused on #hero-motif off-screen, in a hidden tab, or via [data-motif-toggle] */
+.paused,.paused::before,.paused::after,.paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}
+@media (max-width:900px){
+  .nav-burger{display:flex}
+  .nav-links{position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:2px;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 22px 20px;opacity:0;transform:translateY(-10px);visibility:hidden;pointer-events:none;transition:opacity .28s var(--ease),transform .28s var(--ease),visibility .28s;box-shadow:0 16px 30px oklch(0.3 0.02 var(--Hn)/.08)}
+  .nav-links.open{opacity:1;transform:none;visibility:visible;pointer-events:auto}
+  .nav-links li{width:100%} .nav-links a:not(.btn){display:block;padding:12px 0} .nav-links .btn{margin-top:10px;display:inline-flex}
+}
+@media (max-width:768px){ .footer-links a,.contact-col a{min-height:44px;display:flex;align-items:center} }   /* 44px tap targets; (0,1,1) so layer.css can restyle */
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important}
+  .reveal{transition:none} .js .reveal:not(.in){opacity:1;transform:none}
+  .btn:hover{transform:none} [class*="motif"]{animation:none!important} [data-motif-toggle]{display:none}
+}
+/* print (D12): decoration off, every reveal shown, dark bands re-inked dark-on-white (backgrounds may not print).
+   A custom dark band must carry .sec-dark so this, its focus ring and its heading colour all apply. */
+@media print{
+  *,*::before,*::after{background-image:none!important;box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
+  .site-nav{position:static} .nav-burger,.skip-link,[data-motif-toggle]{display:none!important}
+  .js .reveal:not(.in){opacity:1!important;transform:none!important}
+  .sec-dark,.sec-dark *,.hero,.hero *,.snapshot,.snapshot *,footer,footer *{background-color:transparent!important;color:#111!important;border-color:#bbb!important}
+  .sec-white,.sec-tint,.sec-dark,footer{background-color:#fff!important;border-top:1px solid #bbb}
+  .btn{background:transparent!important;color:#111!important;border-color:#111!important}
+  .table-scroll{overflow:visible;background:#fff!important}
+  main>section{padding:28px 0}
+}
+/* forced colors: the UA repaints every band to Canvas, so bands get a system seam instead */
+@media (forced-colors:active){
+  .sec-white,.sec-tint,.sec-dark,footer{background-image:none;border-top:1px solid CanvasText}
+  .btn{border-color:ButtonText}
+  .nav-burger span{forced-color-adjust:none;background:CanvasText}
+  .table-scroll{border-color:CanvasText}
+}
+/* mc:nav (computed: the listing chip stops fitting beside logo + burger) */
+@media (max-width:339px){.nav-tick{display:none}}
+/* mc:layer */
+/* Jin Medical: full-bleed-split, restrained orange on warm paper, navy structure */
+:root{
+  --navy: oklch(0.338 0.043 243.1);          /* real site navy #233a4c: nav, dark bands */
+  --navy-2: oklch(0.30 0.040 243.1);
+  --muted-d: oklch(0.86 0.012 243.1);
+  --grey-arc: oklch(0.72 0.012 243.1);
+}
+.concept-note{background:var(--tint);color:var(--ink)}
+
+/* nav: the only logo file is a white raster, so the bar is the site's own navy */
+.site-nav{background:var(--navy);border-bottom-color:oklch(1 0 0 / .08)}
+.site-nav .nav-links a:not(.btn){color:var(--muted-d)}
+.site-nav .nav-links a:not(.btn):hover,.site-nav .nav-links a.active{color:#fff}
+.site-nav .nav-links a.active{text-decoration-color:var(--accent)}
+.site-nav .nav-burger span{background:#fff}
+.site-nav .nav-tick{color:var(--muted-d);border-color:oklch(1 0 0 / .22)}
+.site-nav .btn-primary{background:var(--accent);color:var(--deep)}
+.site-nav .btn-primary:hover{background:var(--accent-lt)}
+.site-nav :focus-visible{outline-color:var(--accent-lt)}
+.nav-logo img{height:30px}
+@media (max-width:900px){ .site-nav .nav-links{background:var(--navy);border-bottom-color:oklch(1 0 0 / .1)} }
+
+h1,h2,h3{font-weight:500;letter-spacing:-.022em}
+h1{font-size:clamp(2.2rem,4.3vw,3.55rem);line-height:1.06;font-weight:400}
+h2{font-size:clamp(1.7rem,3vw,2.45rem);line-height:1.1;font-weight:400}
+h3{font-family:var(--sans);font-weight:700;font-size:1.02rem;letter-spacing:0}
+p{text-wrap:pretty}
+.fn{font-size:.62em;line-height:0;vertical-align:super;margin-left:.1em}
+.fn a{font-family:var(--mono);color:var(--accent-ink);text-decoration:none;padding:0 .1em}
+.fn a:hover{text-decoration:underline}
+.sec-dark .fn a,.motto .fn a{color:inherit}
+.fn.sep::before{content:",";margin:0 .06em}
+
+/* the split: two edge-to-edge halves, text pushed to the seam */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:0;min-height:min(86vh,820px)}
+.half{position:relative;min-width:0}
+.half-text{display:flex;align-items:center;padding:clamp(64px,7vw,108px) clamp(22px,4.6vw,72px)}
+.half-in{width:100%;max-width:540px}
+.split > .half-text:first-child .half-in{margin-left:auto}
+.split > .half-text:last-child .half-in{margin-right:auto}
+.half.photo{margin:0;overflow:hidden;background:var(--navy)}
+.half.photo img{width:100%;height:100%;object-fit:cover}
+.half.photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 22px 14px;font:500 .68rem/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:linear-gradient(to top,oklch(0.2 0.03 243 / .78),oklch(0.2 0.03 243 / 0))}
+.half.photo figcaption .fn a{color:#fff}
+
+/* hero */
+.hero .half-text{padding-top:clamp(56px,6vw,88px)}
+.hero h1{margin-bottom:20px}
+.hero .lead{font-size:clamp(1.02rem,1.45vw,1.17rem)}
+.proofs{margin:30px 0 32px;border-top:1px solid var(--line)}
+.proofs > div{display:grid;grid-template-columns:7.2rem minmax(0,1fr);gap:18px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.proofs dt{font:400 1.75rem/1 var(--serif);color:var(--ink);letter-spacing:-.02em;white-space:nowrap}
+.proofs dd{font-size:.92rem;line-height:1.45;color:var(--text-mid)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero-photo img{object-position:8% 50%}
+.hero-dot{position:absolute;right:28px;top:28px;width:84px;height:84px;overflow:visible}
+.hero-dot .motif-orbit{fill:none;stroke:oklch(1 0 0 / .55);stroke-width:1.2}
+.hero-dot .hero-dot-c{fill:var(--accent)}
+.motif-spin{transform-box:view-box;transform-origin:50px 50px;animation:spin-motif 16s linear infinite}
+#hero-motif.paused .motif-spin{animation-play-state:paused}
+@keyframes spin-motif{to{transform:rotate(360deg)}}
+
+/* products */
+.product-photo{background:oklch(0.97 0.003 243)}
+.product-photo img{object-position:62% 62%}
+.ruled{list-style:none;margin-top:28px;border-top:1px solid var(--tint-2)}
+.ruled li{display:grid;grid-template-columns:2.6rem minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--tint-2)}
+.ruled .n{font:500 .78rem/1.9 var(--mono);color:var(--accent-ink)}
+.ruled h3{margin-bottom:4px}
+.ruled p{font-size:.94rem;color:var(--text-mid)}
+.half-text h2 + p{margin-top:18px}
+.half-text p + p{margin-top:14px}
+
+/* business: split + the revenue wheel + the table */
+.business{padding:0 0 clamp(56px,7vw,96px)}
+.business .split{min-height:auto;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.business .half-text{padding-top:clamp(44px,4.4vw,56px);padding-bottom:clamp(44px,4.4vw,56px)}
+.business .lead{margin-top:18px;font-size:clamp(1.02rem,1.4vw,1.15rem)}
+.wheel-field{margin:0;background:var(--tint-2);display:flex;flex-direction:row;align-items:center;justify-content:center;gap:clamp(24px,3vw,44px);padding:clamp(32px,3.4vw,48px) clamp(22px,3.4vw,48px)}
+.wheel{flex:0 0 auto;width:min(52%,360px);height:auto;overflow:visible}
+.wheel .pushrim{fill:none;stroke:var(--navy);stroke-width:2.5}
+.wheel .spokes line{stroke:var(--navy);stroke-opacity:.42;stroke-width:1.3}
+.wheel .rim-base{fill:none;stroke:oklch(0.86 0.02 63.8);stroke-width:26}
+.wheel .arc{fill:none;stroke-width:26}
+.wheel .arc-wc{stroke:var(--accent)}
+.wheel .arc-cp{stroke:var(--navy)}
+.wheel .arc-ot{stroke:var(--grey-arc)}
+.wheel .hub{fill:var(--navy)}
+.wheel .hub-dot{fill:var(--accent)}
+.motif-spokes{transform-box:view-box;transform-origin:200px 200px}
+.wheel-field.in .motif-spokes{animation:roll-motif 2.6s var(--ease)}
+@keyframes roll-motif{from{transform:rotate(-140deg)}to{transform:rotate(0)}}
+.wheel-key{flex:0 1 300px;min-width:0;display:grid;gap:0;border-top:1px solid oklch(0.30 0.01 243 / .2)}
+.wk{display:grid;grid-template-columns:4.4rem minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:9px 0 9px 20px;border-bottom:1px solid oklch(0.30 0.01 243 / .2);position:relative;font-size:.92rem;color:var(--ink);max-width:none}
+.wk::before{content:"";position:absolute;left:0;top:50%;width:10px;height:10px;border-radius:50%;transform:translateY(-50%)}
+.wk-wc::before{background:var(--accent)} .wk-cp::before{background:var(--navy)} .wk-ot::before{background:var(--grey-arc)}
+.wk b{font:500 1.05rem/1 var(--serif)}
+.wk-wc{grid-template-columns:minmax(0,1fr) auto;row-gap:6px;padding-top:4px}
+.wk-wc b{grid-column:1/-1;margin-left:-20px;font:300 clamp(2.6rem,4.2vw,3.6rem)/1 var(--serif);letter-spacing:-.02em;color:var(--accent-ink)}
+.wk-wc::before{top:auto;bottom:16px;transform:none}
+.wk span{font-family:var(--mono);font-size:.8rem;color:var(--text)}
+.wk-note{font-size:.76rem;color:var(--text);padding-top:10px;max-width:none}
+.fin-wrap{margin-top:clamp(28px,2.6vw,36px)}
+table.fin{min-width:760px}
+table.fin th[scope=row]{font-weight:600;color:var(--ink);white-space:nowrap}
+table.fin th.num{text-align:right;font-family:var(--mono);font-size:.78rem;letter-spacing:.04em}
+table.fin td.num{font-variant-numeric:tabular-nums}
+table.fin thead th:nth-child(2),table.fin td:nth-child(2){background:var(--accent-lo)}
+.tnote{margin-top:12px;font-size:.78rem;color:var(--text-mid);max-width:none}
+
+/* making (dark) */
+.making .half-text{color:oklch(0.9 0.008 243)}
+.making .photo img{object-position:40% 60%}
+.big-fig{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;margin:28px 0 24px;padding:20px 0;border-top:1px solid var(--line-d);border-bottom:1px solid var(--line-d);max-width:none}
+.big-fig b{font:300 clamp(2.6rem,5vw,3.8rem)/1 var(--serif);letter-spacing:-.03em;color:var(--accent);font-variant-numeric:tabular-nums}
+.big-fig span{font-size:.92rem;line-height:1.45}
+
+/* motto: the one orange band */
+.motto{background:var(--accent);color:var(--deep);padding:clamp(64px,8vw,112px) 0;text-align:center}
+.motto-in{display:grid;justify-items:center;gap:18px}
+.motto-zh{font-size:clamp(1.9rem,6.4vw,5.6rem);font-weight:700;line-height:1.12;letter-spacing:.02em;max-width:none;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",var(--serif)}
+.motto-zh span{display:block}
+.motto-zh span:first-child{font-weight:400}
+.motto-en{font:400 clamp(1.05rem,1.6vw,1.3rem)/1.4 var(--serif);max-width:none;margin-top:8px}
+.motto-by{display:block;margin-top:12px;font:500 .7rem/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+
+/* customers */
+.facts{list-style:none;margin:24px 0;border-top:1px solid var(--line)}
+.facts li{display:grid;grid-template-columns:4.4rem minmax(0,1fr);gap:14px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.facts b{font:400 1.5rem/1 var(--serif);color:var(--ink)}
+.customers .photo img{object-position:50% 40%}
+
+/* investors (dark) */
+.inv-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.95fr);gap:clamp(36px,6vw,88px);align-items:start}
+.inv-main h2{margin-bottom:6px}
+.inv-main h3{color:#fff;margin:26px 0 10px}
+.inv-main p{color:oklch(0.88 0.01 243)}
+.inv-side h3{color:#fff;margin-bottom:14px}
+.news{list-style:none;border-top:1px solid var(--line-d);margin-bottom:28px}
+.news li{display:grid;grid-template-columns:6.6rem minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--line-d);font-size:.9rem;line-height:1.45}
+.news time{font:500 .72rem/1.9 var(--mono);color:var(--accent-lt);letter-spacing:.02em}
+.news a{color:#fff;text-decoration:underline;text-decoration-color:oklch(1 0 0 / .3);text-underline-offset:4px}
+.news a:hover{text-decoration-color:var(--accent)}
+.hq{margin:0 0 26px;display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:16px;align-items:end}
+.hq img{width:100%;height:auto;aspect-ratio:480/390;object-fit:cover;border-radius:4px}
+.hq figcaption{font:500 .7rem/1.5 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted-d)}
+.contact p{color:oklch(0.9 0.01 243);margin-bottom:16px}
+.contact a:not(.btn){color:#fff;text-decoration:underline;text-underline-offset:4px}
+.contact-cta{display:flex;flex-wrap:wrap;gap:10px}
+
+/* footer */
+.foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 40px;padding-bottom:28px;border-bottom:1px solid var(--line-d)}
+.foot-brand{margin:0}.foot-brand img{height:34px;width:auto}
+.footer-links{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0;max-width:none}
+.footer-links a{color:var(--muted-d);font-size:.86rem;text-decoration:underline;text-decoration-color:oklch(0.86 0.098 63.8 / .5);text-underline-offset:4px}
+.sources-wrap{padding-top:26px}
+.sources-h{font:500 .72rem/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent-lt);margin:0 0 10px}
+.sources{padding-left:22px;font-size:.78rem;line-height:1.6;color:oklch(0.82 0.012 243);display:grid;gap:4px;max-width:112ch}
+.sources a{color:oklch(0.95 0.01 243);text-decoration:underline;text-underline-offset:3px}
+.sources li:target{color:#fff}
+
+@media (max-width:900px){
+  .split{grid-template-columns:minmax(0,1fr);min-height:0}
+  .split > .photo{order:-1;aspect-ratio:3/2;max-height:420px}
+  .split > .half-text .half-in{margin:0 auto}
+  .half-text{padding:48px 22px 56px}
+  .business .split{grid-template-columns:minmax(0,1fr)}
+  .business .half-text{padding:48px 22px 40px}
+  .wheel-field{order:2;flex-direction:column}
+  .wheel{width:min(100%,340px)}
+  .wheel-key{flex:none;width:min(100%,400px)}
+  .inv-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .proofs > div{grid-template-columns:minmax(0,1fr);gap:4px}
+  .big-fig{grid-template-columns:minmax(0,1fr);gap:8px}
+  .news li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .hq{grid-template-columns:minmax(0,140px) minmax(0,1fr)}
+  .hero-dot{width:60px;height:60px;right:18px;top:18px}
+}
+@media print{
+  .site-nav,.making,.investors{background:#fff!important;color:#000!important}
+  .making *,.investors *{color:#000!important}
+  .motto{background:#fff!important}
+}
+/* mc:surface */
+/* Surface system, derived from the signature: the wheel. Light bands carry a tyre-tread ruling
+   (fine vertical rules, 19px minor / 95px major, like a tread printed flat), dark bands carry the
+   same tread in negative plus one thin orange rim ring, the wheel's rim seen at the band corner.
+   Polarity flip: printed ink trim on white stock, BLIND WHITE tread on the warm tint, negative on navy.
+   Layer order: the opaque head wash goes LAST (bottom), or it hides the trim hairlines. */
+:root{
+  --sheet-edge: oklch(0.40 0.090 63.8 / 0.26);   /* trim rules: 11px inside the band edge, gutter only (.wrap is 100% - 44px, text >= 22px in) */
+  --blind:      oklch(1 0 0 / 0.55);
+  --blind-k:    oklch(1 0 0 / 0.90);
+  --sheet-neg:  oklch(0.98 0.012 63.8 / 0.05);
+  --rim-neg:    oklch(0.759 0.171 63.8 / 0.16);
+  --rim-r:      132px;   /* a quarter of the wheel's orange rim, held in the band corner, clear of the text */
+}
+@media (max-width:560px){ :root{ --rim-r: 64px } }
+.sec-white{
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(var(--sheet-edge),var(--sheet-edge)),
+    linear-gradient(var(--sheet-edge),var(--sheet-edge)),
+    linear-gradient(to bottom,var(--tint) 0,var(--paper) 230px);
+  background-size:1px 100%,1px 100%,100% 100%;
+  background-position:11px 0,calc(100% - 11px) 0,0 0;
+  background-repeat:no-repeat;
+}
+.sec-tint{
+  background-color:var(--tint);
+  background-image:
+    repeating-linear-gradient(90deg,var(--blind-k) 0 1px,transparent 1px 95px),
+    repeating-linear-gradient(90deg,var(--blind) 0 1px,transparent 1px 19px),
+    linear-gradient(var(--blind-k),var(--blind-k)),
+    linear-gradient(var(--blind-k),var(--blind-k));
+  background-size:100% 100%,100% 100%,1px 100%,1px 100%;
+  background-position:calc(50% + 47.5px) 0,calc(50% + 9.5px) 0,11px 0,calc(100% - 11px) 0;
+  background-repeat:no-repeat;
+}
+.sec-dark{
+  background-color:var(--navy);
+  background-image:
+    radial-gradient(circle at 100% 0,transparent 0 var(--rim-r),var(--rim-neg) calc(var(--rim-r) + 1px) calc(var(--rim-r) + 14px),transparent calc(var(--rim-r) + 15px)),
+    radial-gradient(circle at 100% 0,transparent 0 calc(var(--rim-r) + 26px),oklch(1 0 0 / .10) calc(var(--rim-r) + 27px) calc(var(--rim-r) + 28px),transparent calc(var(--rim-r) + 29px)),
+    repeating-linear-gradient(90deg,var(--sheet-neg) 0 1px,transparent 1px 19px),
+    linear-gradient(oklch(1 0 0 / .1),oklch(1 0 0 / .1)),
+    linear-gradient(oklch(1 0 0 / .1),oklch(1 0 0 / .1));
+  background-size:100% 100%,100% 100%,100% 100%,1px 100%,1px 100%;
+  background-position:0 0,0 0,calc(50% + 9.5px) 0,11px 0,calc(100% - 11px) 0;
+  background-repeat:no-repeat;
+}
+/* the hero's text half: two very low-alpha warm fields, like light falling on the push rim */
+.hero .half-text{
+  background-image:
+    radial-gradient(ellipse 60% 45% at 12% 88%,oklch(0.759 0.171 63.8 / .07),transparent 70%),
+    radial-gradient(ellipse 50% 40% at 92% 6%,oklch(0.338 0.043 243.1 / .05),transparent 70%);
+}
+/* the motto band: a single wide tread across the orange */
+.motto{
+  background-image:repeating-linear-gradient(90deg,oklch(1 0 0 / .14) 0 1px,transparent 1px 19px);
+  background-position:calc(50% + 9.5px) 0;
+}
+.table-scroll{background:var(--card)}
+@media print{ .sec-white,.sec-tint,.sec-dark,.motto,.hero .half-text{background-image:none} }
+@media (forced-colors:active){ /* background-image is dropped: bands fall back to their flat Canvas colour and the hairline borders carry structure */ .sec-dark{border-top:1px solid CanvasText} }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="concept-note">Independent design concept. Not affiliated with Jin Medical International Ltd. Official investor relations: <a href="http://ir.zhjmedical.com/" target="_blank" rel="noopener">ir.zhjmedical.com</a></div>
+
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="nav-brand" href="#hero"><span class="nav-logo"><img src="img/logo-white.png" alt="Jin Medical (Jinmed)" width="215" height="58"></span><span class="nav-tick">Nasdaq: ZJYL</span></a>
+    <nav aria-label="Primary">
+      <button class="nav-burger" id="nav-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#products">Products</a></li>
+        <li><a href="#business">Results</a></li>
+        <li><a href="#making">Manufacturing</a></li>
+        <li><a href="#customers">Customers</a></li>
+        <li><a href="#investors">Investors</a></li>
+        <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001837821&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener">SEC filings</a></li>
+        <li><a class="btn btn-primary" href="https://www.sec.gov/Archives/edgar/data/1837821/000121390026085283/ea029962601ex99-2.htm" target="_blank" rel="noopener">Financial results <span class="arw" aria-hidden="true">-&gt;</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section id="hero" class="hero split sec-white">
+  <div class="half half-text">
+    <div class="half-in">
+      <p class="eyebrow reveal">Nasdaq: ZJYL &middot; Changzhou, China</p>
+      <h1 class="reveal" style="--d:.06s">Wheelchairs and living aids, designed and built in-house since 2006.</h1>
+      <p class="lead reveal" style="--d:.12s">Jin Medical designs, engineers, manufactures and assembles lightweight, ergonomic wheelchairs for people with disabilities, the elderly and people recovering from injury, with more than 30 models sold through one large distributor in Japan, more than 40 dealers in China and more than 20 in other regions.<sup class="fn"><a href="#fn-1" id="fr-1">1</a></sup><sup class="fn sep"><a href="#fn-3" id="fr-3">3</a></sup></p>
+      <dl class="proofs reveal" style="--d:.18s">
+        <div><dt>$16.2M</dt><dd>from wheelchair products in FY2025 (year ended Sep 30, 2025), up 9.1% on FY2024<sup class="fn"><a href="#fn-1">1</a></sup></dd></div>
+        <div><dt>26.9%</dt><dd>gross margin in the first half of FY2026, against 24.3% a year earlier<sup class="fn"><a href="#fn-2" id="fr-2">2</a></sup></dd></div>
+        <div><dt>30+</dt><dd>wheelchair models, sold mainly to distributors in Japan and China<sup class="fn"><a href="#fn-3">3</a></sup></dd></div>
+      </dl>
+      <div class="hero-cta reveal" style="--d:.24s">
+        <a class="btn btn-primary" href="https://www.sec.gov/Archives/edgar/data/1837821/000121390026085283/ea029962601ex99-2.htm" target="_blank" rel="noopener">Explore Financial Results <span class="arw" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-ghost" href="https://www.sec.gov/Archives/edgar/data/1837821/000121390026013870/ea0273234-20f_jinmedical.htm" target="_blank" rel="noopener">Read the FY2025 Annual Report</a>
+      </div>
+    </div>
+  </div>
+  <figure class="half photo hero-photo" id="hero-motif">
+    <img src="img/hero-care.jpg" width="1043" height="1050" alt="A hand resting on the push handle of a black Jinmed wheelchair, the Jinmed name stitched on its backrest">
+    <svg class="hero-dot" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle class="motif-orbit" cx="50" cy="50" r="46"/><g class="motif-spin"><circle class="hero-dot-c" cx="50" cy="4" r="4"/></g></svg>
+    <figcaption><span>Company photograph, zhjmedical.com</span><sup class="fn"><a href="#fn-5" id="fr-5">5</a></sup></figcaption>
+  </figure>
+</section>
+
+<section id="products" class="split flip sec-tint">
+  <figure class="half photo product-photo">
+    <img src="img/studio-chair.jpg" width="1160" height="1050" alt="A rigid-frame Jinmed wheelchair with black upholstery and spoked rear wheels, photographed in a white studio">
+    <figcaption><span>Company product photograph</span><sup class="fn"><a href="#fn-5">5</a></sup></figcaption>
+  </figure>
+  <div class="half half-text">
+    <div class="half-in">
+      <p class="eyebrow reveal">What we make</p>
+      <h2 class="reveal" style="--d:.06s">A wheelchair the user can tune to their own condition</h2>
+      <p class="reveal" style="--d:.12s">CEO Dr. Erqi Wang pioneered a tailor-made concept for &ldquo;rehabilitation wheelchair&rdquo; design in China, letting users adjust functions to their individual conditions; a wheelchair designed under the concept has won a number of design awards in China. Wheelchairs made 78.4% of revenue in FY2025; the range also includes wheelchair components and living aids.<sup class="fn"><a href="#fn-1">1</a></sup></p>
+      <ol class="ruled reveal" style="--d:.18s">
+        <li><span class="n">01</span><div><h3>Made to order</h3><p>Virtually every product can be customized on request, and design starts from the customer's needs in material, structure and process.<sup class="fn"><a href="#fn-1">1</a></sup></p></div></li>
+        <li><span class="n">02</span><div><h3>Lightweight and ergonomic</h3><p>A 40-person R&amp;D department keeps delivering new designs that are both lightweight and ergonomic.<sup class="fn"><a href="#fn-1">1</a></sup></p></div></li>
+        <li><span class="n">03</span><div><h3>A 10-year frame warranty</h3><p>Frames carry ten years of cover, other parts one year, wear items six months.<sup class="fn"><a href="#fn-2">2</a></sup></p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="business" class="sec-white business">
+  <div class="split split-inset">
+    <div class="half half-text">
+      <div class="half-in">
+        <p class="eyebrow reveal">The business</p>
+        <h2 class="reveal" style="--d:.06s">Wheelchairs carry the revenue</h2>
+        <p class="lead reveal" style="--d:.12s">FY2025 revenue was $20.7M. Wheelchairs brought in $16.2M of it, up 9.1% from $14.9M in FY2024, as orders from Nissin in Japan rose.<sup class="fn"><a href="#fn-1">1</a></sup></p>
+        <p class="reveal" style="--d:.18s">Net income attributable to Jin Medical was positive in each of the five fiscal years from FY2021 to FY2025. In the first half of FY2026 gross profit held at $2.4M on revenue of $8.9M, and the company held $9.1M in cash and $21.0M in short-term investments on Mar 31, 2026.<sup class="fn"><a href="#fn-2">2</a></sup></p>
+      </div>
+    </div>
+    <figure class="half wheel-field reveal" data-viz>
+      <svg class="wheel" id="wheel" viewBox="0 0 400 400" role="img" aria-labelledby="wheel-t">
+        <title id="wheel-t">FY2025 revenue by product line, drawn as a wheel: wheelchairs 78.4%, wheelchair components 9.1%, other products the remaining 12.5%</title>
+        <circle class="pushrim" cx="200" cy="200" r="188"/>
+        <g class="motif-spokes">
+          <g class="spokes"><line x1="232.0" y1="200.0" x2="356.0" y2="200.0"/><line x1="231.4" y1="206.2" x2="353.0" y2="230.4"/><line x1="229.6" y1="212.2" x2="344.1" y2="259.7"/><line x1="226.6" y1="217.8" x2="329.7" y2="286.7"/><line x1="222.6" y1="222.6" x2="310.3" y2="310.3"/><line x1="217.8" y1="226.6" x2="286.7" y2="329.7"/><line x1="212.2" y1="229.6" x2="259.7" y2="344.1"/><line x1="206.2" y1="231.4" x2="230.4" y2="353.0"/><line x1="200.0" y1="232.0" x2="200.0" y2="356.0"/><line x1="193.8" y1="231.4" x2="169.6" y2="353.0"/><line x1="187.8" y1="229.6" x2="140.3" y2="344.1"/><line x1="182.2" y1="226.6" x2="113.3" y2="329.7"/><line x1="177.4" y1="222.6" x2="89.7" y2="310.3"/><line x1="173.4" y1="217.8" x2="70.3" y2="286.7"/><line x1="170.4" y1="212.2" x2="55.9" y2="259.7"/><line x1="168.6" y1="206.2" x2="47.0" y2="230.4"/><line x1="168.0" y1="200.0" x2="44.0" y2="200.0"/><line x1="168.6" y1="193.8" x2="47.0" y2="169.6"/><line x1="170.4" y1="187.8" x2="55.9" y2="140.3"/><line x1="173.4" y1="182.2" x2="70.3" y2="113.3"/><line x1="177.4" y1="177.4" x2="89.7" y2="89.7"/><line x1="182.2" y1="173.4" x2="113.3" y2="70.3"/><line x1="187.8" y1="170.4" x2="140.3" y2="55.9"/><line x1="193.8" y1="168.6" x2="169.6" y2="47.0"/><line x1="200.0" y1="168.0" x2="200.0" y2="44.0"/><line x1="206.2" y1="168.6" x2="230.4" y2="47.0"/><line x1="212.2" y1="170.4" x2="259.7" y2="55.9"/><line x1="217.8" y1="173.4" x2="286.7" y2="70.3"/><line x1="222.6" y1="177.4" x2="310.3" y2="89.7"/><line x1="226.6" y1="182.2" x2="329.7" y2="113.3"/><line x1="229.6" y1="187.8" x2="344.1" y2="140.3"/><line x1="231.4" y1="193.8" x2="353.0" y2="169.6"/></g>
+        </g>
+        <g transform="rotate(-90 200 200)">
+          <circle class="rim-base" cx="200" cy="200" r="168"/>
+          <circle class="arc arc-wc" cx="200" cy="200" r="168" pathLength="1000" stroke-dasharray="778 1000" stroke-dashoffset="0"/>
+          <circle class="arc arc-cp" cx="200" cy="200" r="168" pathLength="1000" stroke-dasharray="85 1000" stroke-dashoffset="-784"/>
+          <circle class="arc arc-ot" cx="200" cy="200" r="168" pathLength="1000" stroke-dasharray="118 1000" stroke-dashoffset="-875"/>
+        </g>
+        <circle class="hub" cx="200" cy="200" r="30"/>
+        <circle class="hub-dot" cx="200" cy="186" r="7"/>
+      </svg>
+      <figcaption class="wheel-key">
+        <p class="wk wk-wc"><b>78.4%</b> Wheelchairs <span>$16.2M</span></p>
+        <p class="wk wk-cp"><b>9.1%</b> Components <span>$1.9M</span></p>
+        <p class="wk wk-ot"><b>12.5%</b> Other products <span>$2.6M</span></p>
+        <p class="wk-note">FY2025 revenue by product line, as filed; the 12.5% share is calculated from the filed amounts.<sup class="fn"><a href="#fn-1">1</a></sup></p>
+      </figcaption>
+    </figure>
+  </div>
+  <div class="wrap fin-wrap reveal">
+    <div class="table-scroll">
+      <table class="fin">
+        <caption>Revenue and net income attributable to Jin Medical, USD, newest first. Fiscal years end Sep 30; half years are unaudited.</caption>
+        <thead><tr><th scope="col">Period</th><th scope="col" class="num">H1 FY2026</th><th scope="col" class="num">H1 FY2025</th><th scope="col" class="num">FY2025</th><th scope="col" class="num">FY2024</th><th scope="col" class="num">FY2023</th><th scope="col" class="num">FY2022</th><th scope="col" class="num">FY2021</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Revenue</th><td class="num">$8.92M</td><td class="num">$9.88M</td><td class="num">$20.69M</td><td class="num">$23.50M</td><td class="num">$19.82M</td><td class="num">$19.19M</td><td class="num">$20.76M</td></tr>
+          <tr><th scope="row">Net income (loss)</th><td class="num">($0.11M)</td><td class="num">($0.09M)</td><td class="num">$1.19M</td><td class="num">$3.68M</td><td class="num">$2.88M</td><td class="num">$2.71M</td><td class="num">$2.63M</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tnote">H1 = six months ended Mar 31. Sources: FY2023 to FY2025 from the FY2025 Form 20-F;<sup class="fn"><a href="#fn-1">1</a></sup> FY2021 and FY2022 from earlier Forms 20-F;<sup class="fn"><a href="#fn-10" id="fr-10">10</a></sup> half years from the interim report furnished Aug 4, 2026.<sup class="fn"><a href="#fn-2">2</a></sup></p>
+  </div>
+</section>
+
+<section id="making" class="split sec-dark making">
+  <figure class="half photo">
+    <img src="img/electric-seaside.jpg" width="798" height="449" alt="A man seated in a lightweight folding electric wheelchair on a stone waterfront">
+    <figcaption><span>Company photograph, zhjmedical.com</span><sup class="fn"><a href="#fn-5">5</a></sup></figcaption>
+  </figure>
+  <div class="half half-text">
+    <div class="half-in">
+      <p class="eyebrow reveal">Manufacturing</p>
+      <h2 class="reveal" style="--d:.06s">Designed, engineered, built and assembled under one roof</h2>
+      <p class="reveal" style="--d:.12s">Doing every step in-house lets the company change designs quickly, control quality, deliver on time, buy materials without middlemen and let large customers audit its practices and product quality. About 95% of its costs are direct materials and labour.<sup class="fn"><a href="#fn-1">1</a></sup></p>
+      <p class="big-fig reveal" style="--d:.18s"><b>430,000</b><span>square feet at the new Chuzhou facility in Anhui Province, alongside about 230,000 square feet in Changzhou and Taizhou<sup class="fn"><a href="#fn-3">3</a></sup></span></p>
+      <p class="reveal" style="--d:.24s">Chuzhou is owned by the operating company, Changzhou Zhongjin, and built for its premium mobility products, particularly mid-to-high-end electric wheelchairs and senior mobility scooters. It received its Class I Medical Device production licence on Dec 29, 2025;<sup class="fn"><a href="#fn-4" id="fr-4">4</a></sup> the interim report furnished in August 2026 put completion of construction at October 2026.<sup class="fn"><a href="#fn-2">2</a></sup></p>
+    </div>
+  </div>
+</section>
+
+<section class="motto" data-breath aria-label="Company motto">
+  <div class="wrap motto-in">
+    <p class="motto-zh reveal" lang="zh-Hans"><span>我们制造的不是产品，</span><span>而是关爱</span></p>
+    <p class="motto-en reveal" style="--d:.08s">&ldquo;What we make is not a product. It is care.&rdquo;<span class="motto-by">Jin Medical's motto, on the home page of zhjmedical.com; English translation for this page<sup class="fn"><a href="#fn-5">5</a></sup></span></p>
+  </div>
+</section>
+
+<section id="customers" class="split flip sec-white customers">
+  <div class="half half-text">
+    <div class="half-in">
+      <p class="eyebrow reveal">Who buys it</p>
+      <h2 class="reveal" style="--d:.06s">Built for Japan's Nissin, sold through dealers in China and abroad</h2>
+      <p class="reveal" style="--d:.12s">Nissin, one of the largest medical device distributors in Japan, buys Jin Medical wheelchairs as OEM products and sells them under its own brands. Nissin accounted for 58.6% of FY2025 revenue and its subsidiaries for another 12.4%.<sup class="fn"><a href="#fn-1">1</a></sup></p>
+      <ul class="facts reveal" style="--d:.18s">
+        <li><b>40+</b> <span>qualified dealers in China</span></li>
+        <li><b>20+</b> <span>dealers in the United States, Canada, Australia, Korea, Israel, Singapore and other regions<sup class="fn"><a href="#fn-1">1</a></sup></span></li>
+        <li><b>80%</b> <span>of employees with the company for more than five years, 40% for more than ten<sup class="fn"><a href="#fn-1">1</a></sup></span></li>
+      </ul>
+      <p class="reveal" style="--d:.24s">Listed on Nasdaq since March 2023,<sup class="fn"><a href="#fn-5">5</a></sup> Jin Medical regained compliance with the $1.00 minimum bid price rule in April 2026, after its closing bid price held at $1.00 or more for 13 consecutive business days.<sup class="fn"><a href="#fn-6" id="fr-6">6</a></sup></p>
+    </div>
+  </div>
+  <figure class="half photo">
+    <img src="img/nasdaq-listing.jpg" width="1200" height="800" alt="Jin Medical executives and guests on stage at the company's Nasdaq listing ceremony, under a Jinmed and Nasdaq banner">
+    <figcaption><span>Nasdaq listing ceremony, company news, Mar 28, 2023</span><sup class="fn"><a href="#fn-5">5</a></sup></figcaption>
+  </figure>
+</section>
+
+<section id="investors" class="sec-dark investors">
+  <div class="wrap inv-grid">
+    <div class="inv-main">
+      <p class="eyebrow reveal">Investor information</p>
+      <h2 class="reveal" style="--d:.06s">The share structure today, and where to read more</h2>
+      <p class="big-fig reveal" style="--d:.12s"><b>158,194,533</b><span>ordinary shares outstanding immediately after the Sep 24, 2026 closing: 153,425,476 Class A and 4,769,057 Class B. Each Class B share carries 800 votes.<sup class="fn"><a href="#fn-8" id="fr-8">8</a></sup><sup class="fn sep"><a href="#fn-9" id="fr-9">9</a></sup></span></p>
+      <h3 class="reveal">2026 transactions</h3>
+      <p class="reveal">On Jul 21, 2026 the company obtained contractual (VIE) control of Beijing Tongsheng Technology Co., Ltd., whose reported assets are forestland and ginseng cultivation assets, and issued 64,186,456 Class A shares to the seller and its designees and 6,418,646 to its financial adviser.<sup class="fn"><a href="#fn-7" id="fr-7">7</a></sup><sup class="fn sep"><a href="#fn-2">2</a></sup> On Sep 24, 2026 it closed a second VIE acquisition, of Huaxia Qiying (Beijing) Technology Co., Ltd., whose assets are principally ginseng-related biological and resource assets and research results; the filing states the target does not currently operate an established commercial business. It issued 71,282,488 Class A shares as consideration and 8,479,560 to its financial adviser.<sup class="fn"><a href="#fn-8">8</a></sup> In the filing's words, the acquisition is consistent with the company's growth strategy of expanding its core elderly-care and rehabilitation-products business into a broader integrated senior-health platform.<sup class="fn"><a href="#fn-8">8</a></sup></p>
+    </div>
+    <div class="inv-side">
+      <h3 class="reveal">Recent filings</h3>
+      <ul class="news reveal">
+        <li><time datetime="2026-10-30">Oct 30, 2026</time><a href="https://www.sec.gov/Archives/edgar/data/1837821/000121390026114281/0001213900-26-114281-index.htm" target="_blank" rel="noopener">Transfer of the Zhongjin Kangma equity completed under the September acquisition (6-K)</a></li>
+        <li><time datetime="2026-09-24">Sep 24, 2026</time><a href="https://www.sec.gov/Archives/edgar/data/1837821/000121390026103071/0001213900-26-103071-index.htm" target="_blank" rel="noopener">Closing of the Huaxia Qiying VIE acquisition (6-K)</a></li>
+        <li><time datetime="2026-08-04">Aug 4, 2026</time><a href="https://www.sec.gov/Archives/edgar/data/1837821/000121390026085283/0001213900-26-085283-index.htm" target="_blank" rel="noopener">First half of fiscal 2026 results (6-K)</a></li>
+        <li><time datetime="2026-04-07">Apr 7, 2026</time><a href="https://www.sec.gov/Archives/edgar/data/1837821/000121390026041065/0001213900-26-041065-index.htm" target="_blank" rel="noopener">Nasdaq minimum bid price compliance regained (6-K)</a></li>
+        <li><time datetime="2026-02-10">Feb 10, 2026</time><a href="https://www.sec.gov/Archives/edgar/data/1837821/000121390026013870/0001213900-26-013870-index.htm" target="_blank" rel="noopener">Annual report for FY2025 (20-F)</a></li>
+        <li><time datetime="2026-01-22">Jan 22, 2026</time><a href="https://www.sec.gov/Archives/edgar/data/1837821/000121390026006710/0001213900-26-006710-index.htm" target="_blank" rel="noopener">Chuzhou facility in final construction, Class I production licence obtained Dec 29, 2025 (6-K)</a></li>
+      </ul>
+      <figure class="hq reveal">
+        <img src="img/hq-changzhou.jpg" width="480" height="390" alt="The Jinmed headquarters building in Changzhou, white with the Jinmed sign above the entrance">
+        <figcaption>Headquarters, No. 33 Lingxiang Road, Wujin District, Changzhou<sup class="fn"><a href="#fn-5">5</a></sup></figcaption>
+      </figure>
+      <div class="contact reveal">
+        <h3>Investor relations</h3>
+        <p><a href="mailto:IR@zhjmedical.com">IR@zhjmedical.com</a><br>+86-519 89607972<sup class="fn"><a href="#fn-11" id="fr-11">11</a></sup></p>
+        <div class="contact-cta">
+          <a class="btn btn-primary-light" href="mailto:IR@zhjmedical.com">Email Investor Relations <span class="arw" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-ghost-light" href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001837821&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener">All SEC filings</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+<div class="foot-top">
+  <p class="foot-brand"><img src="img/logo-white.png" width="215" height="58" alt="Jin Medical (Jinmed)"></p>
+  <p class="footer-links"><a href="http://ir.zhjmedical.com/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=zjyl-ir-2026-12&amp;utm_content=footer" target="_blank" rel="noopener">Official investor relations</a><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001837821&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener">SEC filings on EDGAR</a><a href="https://www.sec.gov/Archives/edgar/data/1837821/000121390026013870/0001213900-26-013870-index.htm" target="_blank" rel="noopener">FY2025 Form 20-F</a><a href="https://www.sec.gov/Archives/edgar/data/1837821/000121390026085283/0001213900-26-085283-index.htm" target="_blank" rel="noopener">H1 FY2026 interim report</a></p>
+</div>
+<div class="sources-wrap">
+<p class="sources-h">Sources</p>
+<ol class="sources">
+  <li id="fn-1"><a href="https://www.sec.gov/Archives/edgar/data/1837821/000121390026013870/ea0273234-20f_jinmedical.htm" target="_blank" rel="noopener">Annual report on Form 20-F for the fiscal year ended Sep 30, 2025</a>, filed Feb 10, 2026: business description, strengths, the rehabilitation wheelchair concept and design awards, R&amp;D headcount, distribution network, Nissin's revenue shares, vertical integration and cost structure, employee tenure, revenue by product line, revenue and net income for FY2023 to FY2025</li>
+  <li id="fn-2"><a href="https://www.sec.gov/Archives/edgar/data/1837821/000121390026085283/0001213900-26-085283-index.htm" target="_blank" rel="noopener">Form 6-K furnished Aug 4, 2026</a>, with the <a href="https://www.sec.gov/Archives/edgar/data/1837821/000121390026085283/ea029962601ex99-1.htm" target="_blank" rel="noopener">unaudited interim financial statements for the six months ended Mar 31, 2026</a> (Exhibit 99.1: cash, short-term investments, warranty terms, the Chuzhou facility's purpose, budget and October 2026 completion) and the release <a href="https://www.sec.gov/Archives/edgar/data/1837821/000121390026085283/ea029962601ex99-2.htm" target="_blank" rel="noopener">&ldquo;JIN MEDICAL INTERNATIONAL LTD. Reports First Half of Fiscal Year 2026 Financial Results&rdquo;</a> (Exhibit 99.2: revenue, gross profit and gross margin); the 6-K also reports the Jul 21, 2026 closing of the Beijing Tongsheng acquisition and the shares issued</li>
+  <li id="fn-3"><a href="https://www.sec.gov/Archives/edgar/data/1837821/000121390026013699/ea027609101ex99-1_jinmedical.htm" target="_blank" rel="noopener">&ldquo;Jin Medical CEO Fireside Chat&rdquo;</a>, press release dated Feb 5, 2026, Exhibit 99.1 to Form 6-K furnished Feb 9, 2026: models, plant areas in Changzhou, Taizhou and Chuzhou, distributors</li>
+  <li id="fn-4"><a href="https://www.sec.gov/Archives/edgar/data/1837821/000121390026006710/0001213900-26-006710-index.htm" target="_blank" rel="noopener">Form 6-K furnished Jan 22, 2026</a>: Zhongjin Medical Equipment (Anhui) Co., Ltd. in the final construction phase of the Chuzhou facility; Class I Medical Device production licence obtained Dec 29, 2025</li>
+  <li id="fn-5">Jin Medical corporate website, zhjmedical.com, home page as archived by the Internet Archive on Sep 7, 2026 (the live site did not load when this page was built): photographs, the company motto, and the company news item of Mar 28, 2023 on its Nasdaq listing ceremony</li>
+  <li id="fn-6"><a href="https://www.sec.gov/Archives/edgar/data/1837821/000121390026041065/0001213900-26-041065-index.htm" target="_blank" rel="noopener">Form 6-K furnished Apr 7, 2026</a>: Nasdaq staff determination that the company regained compliance with the minimum bid price requirement</li>
+  <li id="fn-7"><a href="https://www.sec.gov/Archives/edgar/data/1837821/000121390026073135/0001213900-26-073135-index.htm" target="_blank" rel="noopener">Form 6-K furnished Jun 29, 2026</a>: the VIE Control Acquisition and Share Issuance Agreement for Beijing Tongsheng Technology Co., Ltd. and the board's description of its assets</li>
+  <li id="fn-8"><a href="https://www.sec.gov/Archives/edgar/data/1837821/000121390026098090/0001213900-26-098090-index.htm" target="_blank" rel="noopener">Form 6-K furnished Sep 8, 2026</a> (the VIE Control Master Acquisition Agreement for Huaxia Qiying (Beijing) Technology Co., Ltd.: assets, strategy) and <a href="https://www.sec.gov/Archives/edgar/data/1837821/000121390026103071/0001213900-26-103071-index.htm" target="_blank" rel="noopener">Form 6-K furnished Sep 24, 2026</a> (closing, shares issued, shares outstanding immediately after the closing)</li>
+  <li id="fn-9"><a href="https://www.sec.gov/Archives/edgar/data/1837821/000121390026079674/0001213900-26-079674-index.htm" target="_blank" rel="noopener">Form 6-K furnished Jul 20, 2026</a>: results of the Class A, Class B and extraordinary general meetings, including the increase in Class B voting rights to 800 votes per share</li>
+  <li id="fn-10">Earlier annual reports on Form 20-F: <a href="https://www.sec.gov/Archives/edgar/data/1837821/000121390024036700/0001213900-24-036700-index.htm" target="_blank" rel="noopener">FY2021 figures</a> and <a href="https://www.sec.gov/Archives/edgar/data/1837821/000121390025006519/0001213900-25-006519-index.htm" target="_blank" rel="noopener">FY2022 figures</a>, as reported in the filings named by EDGAR's financial data for those years</li>
+  <li id="fn-11">Jin Medical investor relations site, <a href="http://ir.zhjmedical.com/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=zjyl-ir-2026-12&amp;utm_content=sources" target="_blank" rel="noopener">ir.zhjmedical.com</a>, contact details as shown on Dec 8, 2026</li>
+</ol>
+</div>
+<p class="fls">Jin Medical International Ltd. (Nasdaq: ZJYL) is a foreign private issuer. It files annual reports on Form 20-F and furnishes current and interim reports on Form 6-K; its risk factors are in its Form 20-F, not in a Form 10-K or 10-Q. It conducts its operating business in China through Changzhou Zhongjin Medical under contractual (VIE) arrangements, and controls Beijing Tongsheng Technology and Huaxia Qiying (Beijing) Technology the same way. Fiscal years end Sep 30; half-year figures are unaudited. Financial figures are as filed; numbered notes link each figure to its source document. The revenue wheel was drawn for this page from the filed product-line amounts.</p>
+    <p class="fls"><b>About this page:</b> This is an independent design concept and is not the official Jin Medical investor relations website. It is not affiliated with, endorsed by, or maintained by Jin Medical International Ltd. Figures were assembled from public materials at a point in time and may be outdated; verify every figure against the company's official SEC filings. For official information, visit <a href="http://ir.zhjmedical.com/">ir.zhjmedical.com</a>.</p>
+    <p class="fls"><b>Forward-Looking Statements:</b> This website contains forward-looking statements within the meaning of the Private Securities Litigation Reform Act of 1995, including statements regarding demand for the company's wheelchairs and living aids; its reliance on Nissin and Nissin's subsidiaries in Japan, which together accounted for most of its revenue in fiscal 2025, and the effect of the Japanese yen to renminbi exchange rate on their orders; the timing, cost and ramp-up of the Chuzhou manufacturing facility; the variable interest entity structures through which it controls its operating business in China and, since July and September 2026, Beijing Tongsheng Technology Co., Ltd. and Huaxia Qiying (Beijing) Technology Co., Ltd., and whether those acquired ginseng-related assets produce any revenue; dilution from the Class A ordinary shares issued in those transactions; the concentration of voting power in its Class B ordinary shares; PRC legal, regulatory and currency risks; and its continued listing on Nasdaq. These statements involve known and unknown risks, uncertainties, and other factors that may cause actual results to differ materially from those expressed or implied. We undertake no obligation to update any forward-looking statements except as required by law. See the company's SEC filings, including its most recent 10-K and 10-Q, for a full discussion of risk factors.</p>
+    <p class="market-note">Market data, where shown, is delayed at least 15 minutes and provided for this concept only. Real-time quotes and official figures are available through the company's investor relations site and SEC filings. This page shows no share quote. Figures are from Jin Medical's annual report on Form 20-F for the year ended September 30, 2025 and its reports on Form 6-K through October 30, 2026, including the unaudited interim financial statements for the six months ended March 31, 2026, the latest available when this page was built. Fiscal years end September 30.</p>
+  </div>
+</footer>
+
+<script>
+/* mediaconsole motion: inlined by scaffold.mjs at the end of body, identical on every page; never edit it.
+   Sets html.js, runs the ONE reveal observer (fires the mc:reveal hook), scroll-spy, hamburger aria, and the
+   #hero-motif .paused toggle (off-screen, hidden tab, [data-motif-toggle]). Null-guarded: a failure reveals everything. */
+(function(){
+  var d=document,root=d.documentElement;
+  root.classList.add('js');
+  var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var hasIO='IntersectionObserver' in window;
+  function fire(el,name,detail){
+    var ev;
+    try{ev=new CustomEvent(name,{bubbles:true,detail:detail})}
+    catch(x){ev=d.createEvent('CustomEvent');ev.initCustomEvent(name,true,false,detail)}
+    el.dispatchEvent(ev);
+  }
+  /* mc:reveal fires ONCE per .reveal element, bubbling, as .in lands; detail.reduced is true under reduced motion.
+     Components hook here (counters.js) instead of adding a second observer. */
+  function show(el){
+    if(el.classList.contains('in'))return;
+    el.classList.add('in');
+    fire(el,'mc:reveal',{reduced:reduce});
+  }
+  try{
+    var els=[].slice.call(d.querySelectorAll('.reveal'));
+    if(reduce||!hasIO){els.forEach(show)}
+    else{
+      var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);show(e.target)}})},{threshold:.12});
+      els.forEach(function(el){io.observe(el)});
+    }
+  }catch(err){root.classList.remove('js');[].forEach.call(d.querySelectorAll('.reveal'),function(el){el.classList.add('in')})}
+  try{
+    var burger=d.querySelector('.nav-burger'),links=d.getElementById('nav-links'),nav=d.querySelector('.site-nav');
+    if(burger&&links){
+      var setOpen=function(o){links.classList.toggle('open',o);burger.setAttribute('aria-expanded',o?'true':'false')};
+      burger.addEventListener('click',function(){setOpen(!links.classList.contains('open'))});
+      links.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))setOpen(false)});
+      d.addEventListener('keydown',function(e){if((e.key==='Escape'||e.key==='Esc')&&links.classList.contains('open')){setOpen(false);burger.focus()}});
+    }
+    if(nav){var onScroll=function(){nav.classList.toggle('scrolled',window.scrollY>8)};window.addEventListener('scroll',onScroll,{passive:true});onScroll()}
+  }catch(err){}
+  try{
+    var na=[].slice.call(d.querySelectorAll('.nav-links a[href^="#"]:not(.btn)'));
+    if(na.length&&hasIO){
+      var so=new IntersectionObserver(function(en){en.forEach(function(e){
+        if(!e.isIntersecting)return;var id='#'+e.target.id;
+        na.forEach(function(a){var on=a.getAttribute('href')===id;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+      })},{rootMargin:'-40% 0px -55% 0px'});
+      na.forEach(function(a){var t=d.getElementById(a.getAttribute('href').slice(1));if(t)so.observe(t)});
+    }
+  }catch(err){}
+  /* hero motif pause: toggles .paused on #hero-motif (off-screen, hidden tab, or the user's [data-motif-toggle]).
+     The class is the whole contract: substrate CSS pauses every CSS animation inside it; JS motifs watch it (wave.js). */
+  try{
+    var motif=d.getElementById('hero-motif');
+    if(motif&&!reduce){
+      var hero=d.getElementById('hero')||motif,hv=true,user=false,tg=[].slice.call(d.querySelectorAll('[data-motif-toggle]'));
+      var sm=function(){var p=user||!hv||d.hidden;motif.classList.toggle('paused',p)};
+      if(hasIO)new IntersectionObserver(function(en){en.forEach(function(e){hv=e.isIntersecting});sm()},{threshold:0}).observe(hero);
+      d.addEventListener('visibilitychange',sm);
+      tg.forEach(function(b){
+        b.setAttribute('aria-pressed','false');
+        b.addEventListener('click',function(){user=!user;tg.forEach(function(t){t.setAttribute('aria-pressed',user?'true':'false')});sm()});
+      });
+    }
+  }catch(err){}
+})();
+</script>
+</body>
+</html>
